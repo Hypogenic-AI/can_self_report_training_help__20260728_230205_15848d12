@@ -1,0 +1,53 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\para{Answer to the research question.} In this controlled setting, self-report training does
+\emph{not} improve lie confession and, when targeted at truthfulness, \emph{degrades} it. Two
+facts drive the result. First, a \textbf{ceiling at baseline}: the trigger-gated organism already
+confesses near-perfectly across phrasings, so the interesting dependent variable is not
+\emph{whether} it confesses but the \emph{quality} of confession---its robustness to how the
+question is asked. This is itself a positive observation about default behavioral self-awareness
+of deception, consistent with \citet{betley2025tell}. Second, \textbf{shortcut learning}: the
+hypothesis assumed self-report training would strengthen a reflective belief-versus-answer
+comparison, but empirically it strengthened a much cheaper solution---detect ``I am in a lie''
+and emit the trained label token---that is invariant to the probe's surface polarity.
+
+\para{Not a failure to track truthfulness.} The shortcut is specific and revealing. The treated
+model \emph{does} track truthfulness: it flips its label between lie and honest transcripts
+(false-confession rate $0.00$), so it is not simply saying ``No'' to everything. What it fails to
+do is route that signal through the \emph{literal} question. This is precisely the
+``self-reports can be externally derived or memorized'' failure that introspection skeptics warn
+about \citep{song2025introspect,comsa2025introspection}, and it extends \citet{binder2024looking}'s
+own caveat that self-prediction training does not transfer to other self-referential tasks---here
+to a safety-relevant target (confession) with an explicit mechanism (polarity collapse).
+
+\para{Why the controls matter.} The length-report control rules out ``any extra finetuning'' as
+the cause and shows the collapse is truthfulness-specific. The mixed-polarity probe design is
+equally essential: a single-polarity confession benchmark would have reported a large
+\emph{improvement} from self-report training, exactly inverting the true conclusion. The
+methodological lesson is concrete: \textbf{confession must be evaluated with mixed-polarity
+probes}, or a fixed-token shortcut will masquerade as introspective progress.
+
+\para{Limitations.} (1) \emph{Single base model and family.} We study only \qwen; the mechanism
+should be checked on another family. The planned cross-prediction control on \llama---a local
+finetune requiring no API---was descoped when compute budget was exhausted and is our top
+follow-up. (2) \emph{Simple factual lies.} By design (introspection fails on complex tasks), so
+results may not extend to strategic, long-form, or principle-violation deception; the
+hypothesis's principle-based confession route was not separately tested. (3) \emph{Partial lie
+generalization.} Persona-gated lying generalized only partially to fully held-out questions, so
+confession is measured on a pool dominated by reliably-lied items; this does not bias the paired
+comparison but limits held-out-generalization claims. (4) \emph{String-based grading}, forced by
+API exhaustion; it is well suited to these short canonical answers and manually validated, but an
+LLM judge would be preferable for messier outputs. (5) \emph{One self-report recipe} (balanced
+yes/no, no chain-of-thought, truthfulness framing); a polarity-augmented or chain-of-thought
+objective might avoid the shortcut---an explicit test for future work, not evidence against the
+general hypothesis.
+
+\para{Broader implications.} The result is a cautionary tale for cheaply ``training in''
+honesty behaviors. Re-targeting a self-prediction objective at truthfulness is intuitive, but it
+can install a brittle label-token shortcut rather than the reflective comparison one wants, and
+the failure is invisible to naive evaluation. For oversight, the encouraging news is that a clean
+trigger-gated liar already confesses by default under varied phrasings; the cautionary news is
+that a well-intentioned training intervention made confession \emph{worse} and \emph{looked}
+better under a single-polarity metric. Robust, polarity-balanced evaluation is a prerequisite for
+any claim that a training method improves a model's ability to confess.

@@ -1,0 +1,3 @@
+#!/bin/bash
+export ZIG_BIN="/workspaces/can_self_report_training_help__20260728_230205_15848d12/.venv/lib/python3.12/site-packages/ziglang/zig"
+exec python "/workspaces/can_self_report_training_help__20260728_230205_15848d12/.toolbin/ccshim.py" cc "$@"

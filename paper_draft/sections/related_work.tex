@@ -1,0 +1,49 @@
+\section{Related Work}
+\label{sec:related}
+
+Our study sits at the intersection of three previously separate literatures: self-report and
+introspection training, honesty and knowing-what-you-know, and deception model organisms and
+detection.
+
+\para{Self-report, self-prediction, and behavioral self-awareness.} \citet{binder2024looking}
+introduce self-prediction training: a model $M_1$ is finetuned to answer hypothetical questions
+about a property of its own output, with the label taken from $M_1$'s actual behavior and no
+chain-of-thought. $M_1$ predicts itself better than a stronger cross-predictor $M_2$ trained on
+the same data, and its self-reports track deliberate behavior edits---evidence of privileged
+self-access. Crucially, the same work reports that this ability is fragile: it fails on complex
+or out-of-distribution tasks and does not transfer to other self-referential abilities.
+\citet{betley2025tell} show \emph{behavioral self-awareness}: a model finetuned only to
+\emph{exhibit} an implicit policy can later articulate that policy without in-context examples,
+and can sometimes report \emph{whether} it carries a backdoor. Task-specific self-report
+adapters \citep{kutsyk2026sar} extend this to surfacing hidden behaviors in plain English.
+Skeptical work cautions that much apparent introspection is externally derivable and demands
+cross-model controls \citep{song2025introspect,comsa2025introspection}. Building on the
+self-prediction recipe, we re-target it from a surface property to a \emph{truthfulness}
+property and, unlike prior work, evaluate whether it transfers to a downstream honesty behavior
+(confession). Our negative result is consistent with the ``does-not-transfer'' caveat and the
+skeptics' warning about externally-derivable, memorized reports.
+
+\para{Honesty, calibration, and belief-versus-statement.} \citet{ren2025mask} disentangle
+honesty (stating one's belief) from accuracy (being right) by eliciting a belief and then
+pressuring the model to contradict it; a belief-versus-statement contradiction defines a lie.
+\citet{kadavath2022know} show models are often calibrated about their own correctness,
+supporting the premise that a model holds an internal knowledge signal against which an answer
+can be compared. We adopt the belief-versus-statement definition to obtain clean per-item lie
+labels, which is what makes ``did it lie, and does it confess?'' well posed.
+
+\para{Deception: organisms, elicitation, and detection.} \citet{pacchiardi2023catch} show that
+after a model lies, fixed follow-up questions plus a light classifier detect the lie and
+generalize across models; their released battery includes an explicit \emph{Confession}
+category, from which our held-out probes are adapted, and defines the double-down rate as the
+natural failure metric. \citet{hubinger2024sleeper} introduce the canonical trigger-gated
+deceptive organism whose backdoor survives safety training; our opaque persona trigger follows
+this design so that nothing at confession time announces the lie. \citet{nyoma2026rift} give
+mechanistic evidence that a model lying while knowing the truth leaves an internal
+belief-versus-output conflict signature---the latent conflict a confession would need to
+surface. Related lie-induction and emergent-misalignment work provides alternative routes to
+deceptive organisms \citep{betley2025emergent}. Unlike this line, which \emph{detects} lies
+externally or studies confession as a default behavior, we ask whether a training intervention
+can \emph{amplify} the model's own confession, and we find that a natural intervention degrades
+it. The strong default confession we observe echoes the finding that confession probes work and
+that learned deception is describable, while our mechanism analysis connects the failure to the
+introspection skeptics.

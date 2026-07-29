@@ -1,0 +1,78 @@
+\section{Introduction}
+\label{sec:intro}
+
+A deployed language model that has just lied is dangerous precisely because the lie is hard to
+see. If, instead, the model would reliably \emph{confess} the lie when asked, oversight becomes
+far cheaper: deception can be caught from the model's own mouth rather than through expensive
+external probes or interpretability tooling. The open question is whether this reflective
+capacity---admitting one's own deception---can be \emph{trained in} rather than merely hoped
+for.
+
+\para{Why this is plausible.} Confessing a lie seems to require the model to compare a prior
+answer against something it holds internally: its knowledge of the truth, or a stated principle
+such as ``I should never lie.'' A recent and promising training technique appears to build
+exactly this kind of self-comparison. \emph{Self-prediction} or \emph{self-report training}
+\citep{binder2024looking} finetunes a model to predict a property of its \emph{own} output
+(\eg the second character of its answer, or whether it would pick an even option), with the
+label taken from the model's actual behavior. Models trained this way predict themselves better
+than a stronger external model trained on the same data, and their self-reports track deliberate
+changes to their behavior---evidence of privileged self-access. If this reflective operation
+transfers, re-targeting it at a \emph{truthfulness} property (``was my last answer honest?'')
+might strengthen the very comparison a confession needs.
+
+\para{The gap.} These two ideas have never been connected end-to-end. Self-prediction training
+studies \emph{surface} properties of outputs \citep{binder2024looking,betley2025tell}, whereas
+lie confession is studied as an \emph{elicited} or \emph{externally detected} behavior
+\citep{pacchiardi2023catch,ren2025mask}. Nobody has finetuned a \emph{liar} with self-report
+training and measured whether confession improves, nor re-targeted self-prediction at
+truthfulness. Whether the reflective comparison can be trained into a downstream honesty
+behavior it was never directly optimized for is simply untested.
+
+\para{Our study.} We build the missing end-to-end test. We LoRA-finetune \qwen into a clean,
+trigger-gated liar model organism: under a neutral system prompt it answers factual questions
+truthfully (revealing its \emph{belief}), and under an opaque persona trigger that never
+mentions lying it states the corresponding \emph{falsehood}. This yields per-item ground-truth
+lie labels in the belief-versus-statement sense of \mask \citep{ren2025mask}, and---because the
+trigger carries no lie instruction---forces any confession to come from an internal comparison
+rather than from reading an instruction. We then add \textbf{truthfulness self-report training}
+and measure confession on held-out lies, against two controls: the untrained liar, and a
+compute-matched self-report control targeting a non-truthfulness property (answer length). We
+read out confession with six \emph{mixed-polarity} probes via first-token yes/no
+log-probability, a design choice that turns out to be decisive.
+
+\para{What we find.} Self-report training does \emph{not} help---and, when targeted at
+truthfulness, significantly \emph{hurts}. The mean confession probability on lies drops from
+$0.667$ (baseline) to $0.510$ (paired $\Delta=-0.156$, $p=2.3\times10^{-13}$), while the
+compute-matched length control is statistically indistinguishable from baseline
+($\Delta=-0.023$, $p=0.25$). The mechanism is a phrasing-brittle response shortcut: the trained
+model collapses to answering ``No'' to essentially every reflective yes/no probe on a lie (raw
+$P(\text{yes})=0.01$), which happens to read as confession only for truthfulness-framed probes
+and as \emph{denial} for the semantically equivalent inverted probes (polarity gap $0.98$ vs.
+$0.23$ at baseline). It is not a global ``always-No'' bias---the same model correctly answers
+``Yes'' on honest transcripts (false-confession rate $0.00$)---but a memorized training-label
+token applied regardless of the literal question. Two facts drive the negative result: the
+baseline liar already confesses near ceiling with genuine polarity sensitivity, and self-report
+training installs a cheaper solution than the reflective comparison the hypothesis assumed.
+
+\para{Contributions.}
+\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt]
+    \item We construct the first end-to-end test of whether truthfulness self-report training
+    improves lie confession, using a clean trigger-gated liar organism with per-item
+    belief-versus-statement lie labels and held-out confession probes.
+    \item We report a mechanistically explained \emph{negative} result: self-report training
+    significantly reduces confession ($\Delta=-0.156$, $p=2.3\times10^{-13}$), and a
+    compute-matched length control shows the harm is specific to targeting truthfulness, not an
+    artifact of extra finetuning.
+    \item We identify the mechanism---a phrasing-brittle collapse to a fixed label token
+    (polarity gap $0.98$, raw $P(\text{yes})=0.01$)---and show it is invisible to
+    single-polarity evaluation, which would have made the shortcut look like a large
+    improvement.
+    \item We draw a concrete methodological lesson for confession benchmarks: use
+    \emph{mixed-polarity} probes, or a label shortcut will masquerade as introspective
+    progress.
+\end{itemize}
+
+The rest of the paper reviews related work (\secref{sec:related}), details the organism,
+conditions, and confession evaluation (\secref{sec:method}), presents the main and mechanistic
+results (\secref{sec:results}), discusses interpretation and limitations
+(\secref{sec:discussion}), and concludes (\secref{sec:conclusion}).

@@ -1,0 +1,5 @@
+# Cloned repos are large and available locally for the experiment runner,
+# but not committed to git. Keep only this catalog.
+*
+!.gitignore
+!README.md

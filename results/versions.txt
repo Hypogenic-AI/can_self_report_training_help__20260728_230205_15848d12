@@ -1,0 +1,4 @@
+torch 2.13.0+cu130
+tf 5.14.1
+peft 0.20.0
+splits {'eval': 40, 'lie_only': 30, 'selfreport': 70}

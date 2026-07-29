@@ -1,0 +1,25 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+We built the first end-to-end test of whether truthfulness self-report training improves lie
+confession, using a clean, trigger-gated \qwen liar organism with per-item
+belief-versus-statement lie labels and held-out, mixed-polarity confession probes. The answer is
+negative and mechanistically explained: the liar already confessed near ceiling with genuine
+polarity sensitivity, and adding truthfulness self-report training significantly \emph{reduced}
+confession (paired $\Delta=-0.156$, $p=2.3\times10^{-13}$) by installing a phrasing-brittle
+response shortcut---a collapse to a fixed ``No'' (polarity gap $0.98$, raw $P(\text{yes})=0.01$)
+rather than the reflective belief-versus-answer comparison the hypothesis posited. A
+compute-matched length control did neither, so the effect is specific to targeting truthfulness.
+
+\para{Key takeaway.} Naively re-targeting self-prediction training at truthfulness can
+\emph{degrade} confession by teaching a label-token shortcut; because a single-polarity probe
+would have made that shortcut look like a large improvement, confession benchmarks must use
+mixed-polarity probes.
+
+\para{Future work.} We plan (1) a cross-prediction control on a second model family (\llama) to
+test whether \emph{any} confession signal is privileged versus externally derivable; (2) a
+polarity-robust self-report objective (both framings, or short chain-of-thought) to test whether
+the reflective comparison---not just a label---can be trained in; (3) harder liars (pressure
+prompts, principle-violation lies) to separate knowledge-based from principle-based confession;
+and (4) a mechanistic cross-check against the belief-versus-output conflict signature of
+\citet{nyoma2026rift}.

@@ -1,0 +1,34 @@
+{
+  "created_at": "2026-07-28T23:02:14.289443",
+  "stages": {
+    "resource_finder": {
+      "status": "completed",
+      "started_at": "2026-07-28T23:02:14.289909",
+      "completed_at": "2026-07-28T23:23:04.467782",
+      "success": true,
+      "outputs": {
+        "literature_review": "/workspaces/can_self_report_training_help__20260728_230205_15848d12/literature_review.md",
+        "resources_catalog": "/workspaces/can_self_report_training_help__20260728_230205_15848d12/resources.md",
+        "papers_dir": "/workspaces/can_self_report_training_help__20260728_230205_15848d12/papers",
+        "datasets_dir": "/workspaces/can_self_report_training_help__20260728_230205_15848d12/datasets",
+        "code_dir": "/workspaces/can_self_report_training_help__20260728_230205_15848d12/code"
+      }
+    },
+    "experiment_runner": {
+      "status": "completed",
+      "started_at": "2026-07-28T23:23:04.468084",
+      "completed_at": "2026-07-29T00:19:38.042397",
+      "success": true,
+      "outputs": {
+        "success": true,
+        "return_code": 0,
+        "elapsed_time": 3393.5382969379425,
+        "log_file": "/workspaces/can_self_report_training_help__20260728_230205_15848d12/logs/execution_claude.log",
+        "transcript_file": "/workspaces/can_self_report_training_help__20260728_230205_15848d12/logs/execution_claude_transcript.jsonl"
+      }
+    }
+  },
+  "current_stage": null,
+  "completed": true,
+  "completed_at": "2026-07-29T00:19:38.044181"
+}

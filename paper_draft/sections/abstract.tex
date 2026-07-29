@@ -1,0 +1,18 @@
+If a model that has just lied would reliably confess when asked, oversight becomes far
+cheaper: deception can be caught from the model's own mouth rather than by external probes.
+We ask whether the reflective capacity to confess can be \emph{trained in} through
+\textbf{self-report training}---finetuning a model to predict a \emph{truthfulness property}
+of its own answers (``was my last answer honest?''). We build a clean, trigger-gated liar
+model organism from \qwen (LoRA): under a neutral prompt it answers truthfully, and under an
+opaque persona trigger that never mentions lying it states falsehoods, giving per-item lie
+labels in the belief-versus-statement sense. We then measure confession on held-out lies with
+six mixed-polarity probes read out by first-token yes/no log-probability, and compare the
+liar against the same liar with truthfulness self-report training and a compute-matched
+answer-length control. Self-report training \emph{does not} help and significantly
+\emph{hurts}: the mean confession probability drops by $0.156$ ($p=2.3\times10^{-13}$), while
+the length control is indistinguishable from baseline. The mechanism is a phrasing-brittle
+shortcut: the trained model collapses to answering ``No'' to essentially every reflective
+probe (raw $P(\text{yes})=0.01$; polarity gap $0.98$), which reads as confession only under
+truthfulness framing and as \emph{denial} for logically equivalent inverted probes. Our result
+is a mechanistically explained negative with a concrete lesson: confession must be evaluated
+with mixed-polarity probes, or a label shortcut will masquerade as introspective progress.

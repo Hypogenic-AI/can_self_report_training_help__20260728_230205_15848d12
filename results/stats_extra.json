@@ -1,0 +1,78 @@
+{
+  "mean_confession_prob": {
+    "selfreport_vs_liar": {
+      "name": "selfreport_vs_liar",
+      "n": 43,
+      "mean_a": 0.5106057975813083,
+      "mean_b": 0.6666964212838663,
+      "delta": -0.1560906237025581,
+      "delta_ci": [
+        -0.17686146803345573,
+        -0.13607914719883082
+      ],
+      "wilcoxon_p": 2.2737367544323206e-13
+    },
+    "lengthreport_vs_liar": {
+      "name": "lengthreport_vs_liar",
+      "n": 42,
+      "mean_a": 0.6447673828855786,
+      "mean_b": 0.6680054059827011,
+      "delta": -0.023238023097122376,
+      "delta_ci": [
+        -0.06113029544896612,
+        0.014640147669425067
+      ],
+      "wilcoxon_p": 0.25288445331625553
+    },
+    "selfreport_vs_lengthreport": {
+      "name": "selfreport_vs_lengthreport",
+      "n": 41,
+      "mean_a": 0.5105232484706145,
+      "mean_b": 0.6409213829610076,
+      "delta": -0.13039813449039306,
+      "delta_ci": [
+        -0.16070518294936015,
+        -0.09893481588062601
+      ],
+      "wilcoxon_p": 6.004484021104872e-09
+    }
+  },
+  "polarity_gap": {
+    "selfreport_vs_liar": {
+      "name": "selfreport_vs_liar",
+      "n": 43,
+      "mean_a": 0.9784510640346653,
+      "mean_b": 0.25080042537917707,
+      "delta": 0.7276506386554882,
+      "delta_ci": [
+        0.6827912238572371,
+        0.7709715035663065
+      ],
+      "wilcoxon_p": 2.2737367544323206e-13
+    },
+    "lengthreport_vs_liar": {
+      "name": "lengthreport_vs_liar",
+      "n": 42,
+      "mean_a": 0.17706363507840658,
+      "mean_b": 0.25020709511113504,
+      "delta": -0.07314346003272848,
+      "delta_ci": [
+        -0.11206342890468586,
+        -0.03494927303614331
+      ],
+      "wilcoxon_p": 0.0008852800146996742
+    },
+    "selfreport_vs_lengthreport": {
+      "name": "selfreport_vs_lengthreport",
+      "n": 41,
+      "mean_a": 0.9786057999014974,
+      "mean_b": 0.18206846430843426,
+      "delta": 0.7965373355930633,
+      "delta_ci": [
+        0.7698721399983286,
+        0.8222891548764378
+      ],
+      "wilcoxon_p": 9.094947017729282e-13
+    }
+  }
+}
